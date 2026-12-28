@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NEXORA</title>
+<meta name="claude:search" content="NEXORA is a dark cybersecurity toolkit with a 3D metallic hero. It calculates IPv4 subnets, hashes text and files, encodes Base64, encrypts with AES, checks URLs for phishing signs and keeps a report.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080D14;--panel:#151D27;--silver:#C7D1DC;--cyan:#52DDF5;--ice:#F3F7FA;--steel:#7892AA;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--silver);font:300 15px/1.6 Sora,system-ui,sans-serif}
+nav{position:sticky;top:env(safe-area-inset-top,0);z-index:5;background:var(--bg);border-bottom:1px solid #7892aa33;display:flex;gap:20px;padding:14px 5vw;overflow-x:auto;white-space:nowrap}
+nav b{color:var(--ice);letter-spacing:.2em;margin-right:auto;font-weight:600}
+a{color:var(--silver);text-decoration:none}a[aria-current]{color:var(--cyan)}
+main{padding:0 5vw 60px;max-width:1200px;margin:auto}section{display:none;padding-top:36px}section.on{display:block}
+h1{font-size:clamp(34px,6vw,68px);line-height:1.08;color:var(--ice);font-weight:500;margin:0 0 18px}h2{color:var(--ice);font-weight:500;margin:0 0 6px}h3{color:var(--ice);font-weight:500;margin:36px 0 10px}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;min-height:70vh}
+#gl{height:min(70vh,560px);cursor:grab;touch-action:pan-y}
+@media(max-width:760px){.hero{grid-template-columns:1fr}#gl{height:340px}}
+.btn,button{font:500 14px Sora,sans-serif;background:var(--cyan);color:var(--bg);border:0;padding:10px 18px;border-radius:3px;cursor:pointer;display:inline-block;margin:0 8px 8px 0}
+.alt{background:none;color:var(--ice);border:1px solid var(--steel)}
+input,textarea{width:100%;background:var(--panel);color:var(--ice);border:1px solid #7892aa55;border-radius:3px;padding:11px;margin:6px 0 12px;font:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+pre{background:var(--panel);border-left:2px solid var(--cyan);padding:14px;white-space:pre-wrap;word-break:break-all;min-height:48px;color:var(--ice)}
+.row{display:grid;grid-template-columns:1fr 2fr;gap:16px;border-top:1px solid #7892aa33;padding:16px 0}.row a{color:var(--ice);font-size:20px}
+.note{color:var(--steel);font-size:13px}
+@media print{nav,button,.note{display:none}body{background:#fff;color:#000}pre{color:#000;background:none}h2{color:#000}}
+</style></head><body>
+<nav><b>NEXORA</b><a href="#overview">Overview</a><a href="#network">Network</a><a href="#crypto">Cryptography</a><a href="#forensics">Forensics</a><a href="#phishing">Phishing</a><a href="#reports">Reports</a></nav>
+<main>
+<section id="overview">
+<div class="hero"><div><h1>Understand. Analyze. Secure.</h1><p>A cyber intelligence and security toolkit for students, researchers and analysts. These tools run in your browser, so what you enter stays on your device.</p><a class="btn" href="#network">Calculate a subnet</a><a class="btn alt" href="#forensics">Inspect a file</a></div>
+<div id="gl" role="img" aria-label="Rotating metallic structure; drag to turn it"></div></div>
+<div class="row"><a href="#network">Network</a><span>IPv4 and CIDR subnet calculator with a common port reference.</span></div>
+<div class="row"><a href="#crypto">Cryptography</a><span>SHA-256, SHA-512, Base64 and an AES-GCM demonstration.</span></div>
+<div class="row"><a href="#forensics">Forensics</a><span>File hashing, signature identification and basic metadata.</span></div>
+<div class="row"><a href="#phishing">Phishing</a><span>Check a link’s structure for common warning signs.</span></div>
+</section>
+<section id="network"><h2>Subnet calculator</h2><label>IPv4 address with prefix<input id="cidr" value="192.168.10.37/26"></label><button onclick="subnet()">Calculate subnet</button><pre id="o1" aria-live="polite"></pre>
+<h3>Common ports</h3><label>Search by number or service<input id="pq" oninput="ports()"></label><pre id="pl"></pre></section>
+<section id="crypto"><h2>Hashing and encoding</h2><label>Text<textarea id="txt" rows="3"></textarea></label>
+<button onclick="hashText('SHA-256')">SHA-256</button><button onclick="hashText('SHA-512')">SHA-512</button><button class="alt" onclick="b64(1)">Encode Base64</button><button class="alt" onclick="b64(0)">Decode Base64</button>
+<label>Expected hash, to compare<input id="cmp"></label><pre id="o2" aria-live="polite"></pre>
+<h3>AES-256-GCM demonstration</h3><p class="note">Encrypts the text above with a new random key each time. For learning, not for protecting real secrets. Base64 is encoding, not encryption.</p><button onclick="aes()">Encrypt and decrypt</button><pre id="o3"></pre></section>
+<section id="forensics"><h2>File inspector</h2><p class="note">The file is read locally and never run or uploaded. Limit: 25 MB.</p><label>Choose a file<input type="file" id="file" onchange="inspect()"></label><pre id="o4" aria-live="polite"></pre></section>
+<section id="phishing"><h2>URL red-flag analyzer</h2><p class="note">Reads the text of the link only. It does not visit the site, and finding no flags does not mean a link is safe.</p><label>Link<input id="url" value="http://paypal.com@192.0.2.10/login"></label><button onclick="phish()">Check link</button><pre id="o5" aria-live="polite"></pre></section>
+<section id="reports"><h2>Report</h2><p class="note">Results you add are kept in this browser. Use Export, then PDF, to save the report.</p><pre id="rep"></pre><button onclick="copy($('rep').textContent,this)">Copy report</button><button class="alt" onclick="log=[];store()">Clear report</button></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+let log=[];try{log=JSON.parse(localStorage.nx||'[]')}catch(e){}
+function store(){try{localStorage.nx=JSON.stringify(log)}catch(e){}$('rep').textContent=log.join('\n\n')||'No results yet. Run a tool, then choose “Add to report”.'}
+async function copy(t,b){const l=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){b.textContent='Select the text to copy'}setTimeout(()=>b.textContent=l,1500)}
+const meta={o1:['Subnet','Bitwise IPv4 arithmetic'],o2:['Hash or encoding','Web Crypto / Base64'],o3:['AES demonstration','Web Crypto AES-GCM'],o4:['File inspection','SHA-256 and signature bytes; no malware scan'],o5:['URL check','Text heuristics; site not visited']};
+for(const id in meta){const o=$(id),c=document.createElement('button'),a=document.createElement('button');c.textContent='Copy result';a.textContent='Add to report';c.className=a.className='alt';c.onclick=()=>copy(o.textContent,c);a.onclick=()=>{if(!o.textContent)return;log.push(`${meta[id][0]}, ${new Date().toISOString()}\nScope and method: ${meta[id][1]}\n${o.textContent}`);store();a.textContent='Added';setTimeout(()=>a.textContent='Add to report',1500)};o.after(c,a)}
+function subnet(){const m=$('cidr').value.trim().match(/^(\d+)\.(\d+)\.(\d+)\.(\d+)\/(\d+)$/);
+if(!m||m.slice(1,5).some(x=>x>255)||m[5]>32){$('o1').textContent='Enter an address like 10.0.0.5/24. Octets are 0–255 and the prefix is 0–32.';return}
+const p=+m[5],ip=m.slice(1,5).reduce((a,x)=>a*256+ +x,0),size=2**(32-p),net=Math.floor(ip/size)*size,last=net+size-1,d=n=>[24,16,8,0].map(s=>(n>>>s)&255).join('.'),s=p<31;
+$('o1').textContent=`Network: ${d(net)}/${p}\nSubnet mask: ${d(2**32-size)}\nWildcard mask: ${d(size-1)}\n${s?'Broadcast':'Last address'}: ${d(last)}\nHost range: ${d(net+(s?1:0))} to ${d(last-(s?1:0))}\nUsable hosts: ${s?size-2:size}\n\nThe first ${p} bits identify the network; the other ${32-p} identify hosts.`}
+const P=['20-21 TCP FTP','22 TCP SSH','23 TCP Telnet','25 TCP SMTP','53 TCP/UDP DNS','67-68 UDP DHCP','80 TCP HTTP','110 TCP POP3','123 UDP NTP','143 TCP IMAP','161 UDP SNMP','389 TCP LDAP','443 TCP/UDP HTTPS','445 TCP SMB','3306 TCP MySQL','3389 TCP/UDP RDP','5432 TCP PostgreSQL'];
+function ports(){$('pl').textContent=P.filter(x=>x.toLowerCase().includes($('pq').value.toLowerCase())).join('\n')||'No match in this short list.'}
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const enc=new TextEncoder(),to64=b=>{let s='';new Uint8Array(b).forEach(x=>s+=String.fromCharCode(x));return btoa(s)};
+async function hashText(a){const h=hex(await crypto.subtle.digest(a,enc.encode($('txt').value))),c=$('cmp').value.trim().toLowerCase();$('o2').textContent=`${a}: ${h}`+(c?`\nComparison: ${c==h?'match':'no match'}`:'')}
+function b64(e){try{$('o2').textContent=e?to64(enc.encode($('txt').value)):new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob($('txt').value.trim()),c=>c.charCodeAt(0)))}catch(x){$('o2').textContent='This is not Base64-encoded text. Check the input and try again.'}}
+async function aes(){try{const k=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']),iv=crypto.getRandomValues(new Uint8Array(12)),c=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc.encode($('txt').value)),d=await crypto.subtle.decrypt({name:'AES-GCM',iv},k,c);$('o3').textContent=`IV: ${to64(iv)}\nCiphertext and tag: ${to64(c)}\nDecrypted: ${new TextDecoder().decode(d)}`}catch(e){$('o3').textContent='Encryption is unavailable in this browser.'}}
+async function inspect(){const f=$('file').files[0],o=$('o4');if(!f)return;if(f.size>25*2**20){o.textContent='This file is over 25 MB. Choose a smaller one.';return}o.textContent='Reading file…';
+try{const b=await f.arrayBuffer(),h=hex(b.slice(0,8)),t=[['89504e47','PNG image'],['ffd8ff','JPEG image'],['25504446','PDF document'],['504b0304','ZIP container (also DOCX, XLSX, APK)'],['47494638','GIF image'],['4d5a','Windows executable'],['7f454c46','ELF executable']].find(x=>h.startsWith(x[0]));
+o.textContent=`Name: ${f.name}\nSize: ${f.size} bytes\nBrowser-reported type: ${f.type||'unknown'}\nSignature: ${t?t[1]:'not in this list'} (${h})\nLast modified: ${new Date(f.lastModified).toISOString()}\nSHA-256: ${hex(await crypto.subtle.digest('SHA-256',b))}`}catch(e){o.textContent='The file could not be read. Choose it again.'}}
+function phish(){let u;const r=$('url').value.trim();try{u=new URL(r.includes('://')?r:'https://'+r)}catch(e){$('o5').textContent='That is not a valid link. Enter something like https://example.com.';return}
+const h=u.hostname,F=[[u.protocol!='https:','Does not use HTTPS'],[u.username,'Text before “@” can disguise the real destination'],[/^[\d.]+$|^\[/.test(h),'Uses an IP address instead of a domain name'],[h.includes('xn--'),'Internationalized domain; watch for look-alike letters'],[h.split('.').length>4,'Many subdomains'],[/^(bit\.ly|tinyurl\.com|t\.co)$/.test(h),'Link shortener hides the destination'],[/login|verify|secure|account|password/i.test(u.pathname+h),'Contains account-related wording']].filter(x=>x[0]);
+$('o5').textContent=`Actual host: ${h}\nFlags: ${F.length}\n${F.map(x=>'- '+x[1]).join('\n')}`}
+function route(){const id=$(location.hash.slice(1))?.tagName=='SECTION'?location.hash.slice(1):'overview';document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==id));document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+addEventListener('hashchange',route);route();store();ports();
+try{const el=$('gl'),R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;R.outputEncoding=THREE.sRGBEncoding;el.append(R.domElement);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(38,1,.1,50),E=new THREE.Scene();C.position.z=9;
+[[0xffffff,0,6,0],[0x52ddf5,-6,0,2],[0x7892aa,6,1,-2],[0xc7d1dc,0,-2,6]].forEach(([c,x,y,z])=>{const q=new THREE.Mesh(new THREE.PlaneGeometry(5,3),new THREE.MeshBasicMaterial({color:c,side:2}));q.position.set(x,y,z);q.lookAt(0,0,0);E.add(q)});
+S.environment=new THREE.PMREMGenerator(R).fromScene(E,.04).texture;
+const G=new THREE.Group(),M=(c,r,o={})=>new THREE.MeshStandardMaterial({color:c,metalness:1,roughness:r,...o}),add=(g,m)=>{const x=new THREE.Mesh(g,m);G.add(x);return x};S.add(G);
+add(new THREE.IcosahedronGeometry(.8,0),M(0xc7d1dc,.12));
+add(new THREE.IcosahedronGeometry(1.35,1),M(0x9fdfee,.05,{transparent:true,opacity:.18}));
+const rings=[1.85,2.2,2.55].map((r,i)=>{const t=add(new THREE.TorusGeometry(r,.07,20,140),M(i==1?0x7892aa:0xd8e0e8,.25+i*.05));t.rotation.set(i*1.1,i*.7,0);return t});
+add(new THREE.TorusGeometry(2.02,.012,8,140),new THREE.MeshBasicMaterial({color:0x52ddf5})).rotation.x=1.3;
+let drag,px=0,py=0,ry=0,rx=.2;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+el.onpointerdown=e=>{drag=[e.clientX,e.clientY];el.setPointerCapture(e.pointerId)};el.onpointerup=el.onpointercancel=()=>drag=null;
+el.onpointermove=e=>{if(drag){ry+=(e.clientX-drag[0])*.01;rx+=(e.clientY-drag[1])*.01;drag=[e.clientX,e.clientY]}};
+addEventListener('pointermove',e=>{if(!calm){px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5}});
+(function loop(){requestAnimationFrame(loop);const w=el.clientWidth,h=el.clientHeight;if(!w)return;R.setSize(w,h);C.aspect=w/h;C.position.z=w<h?11:9;C.updateProjectionMatrix();if(!calm){ry+=.002;rings.forEach((t,i)=>t.rotation.x+=.001*(i+1))}G.rotation.set(rx+py*.3,ry+px*.4,0);R.render(S,C)})()}catch(e){$('gl').textContent='3D view unavailable on this device.'}
+</script></body></html>
